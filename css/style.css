@@ -835,3 +835,120 @@ nav ul { gap:18px; }
 .brand { flex-shrink:0; }
 @media (max-width:1300px) { .language-picker { order:1; margin-left:auto; } .menu-toggle { order:2; } #nav-menu { order:3; } }
 @media (max-width:480px) { nav { gap:6px; } .brand { flex-shrink:1; min-width:0; } .brand-logo { width:36px; height:36px; } .brand-text span { font-size:12px; letter-spacing:0; } .brand-text small { font-size:8px; letter-spacing:0; } #site-language { width:60px; padding:6px 2px; } .menu-toggle { padding:4px; } }
+/* ========================================
+   MJ — MODERN TYPOGRAPHY V6
+======================================== */
+
+:root {
+    --font-heading: "Manrope", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+/* Police générale */
+
+body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-body);
+}
+
+/* Identité visuelle */
+
+.brand-text span {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: none;
+}
+
+.brand-text small {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+/* Navigation */
+
+nav ul a {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Hero Section */
+
+#accueil h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(42px, 5.5vw, 82px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.1;
+}
+
+#accueil h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+#accueil .hero-label {
+    font-family: var(--font-body);
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+#accueil .hero-description {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+/* Titres des sections */
+
+main > section:not(#accueil) h2 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* Signature sous le portrait */
+
+.portrait-caption span {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: none;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 768px) {
+
+    .brand-text span {
+        font-size: 18px;
+    }
+
+    .brand-text small {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    #accueil h1 {
+        font-size: clamp(36px, 9vw, 54px);
+        letter-spacing: -1.5px;
+    }
+
+}
