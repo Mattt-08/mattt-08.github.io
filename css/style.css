@@ -1,0 +1,836 @@
+
+/* ========================================
+   MARTINI JOSEPH — VISION & EXPERTISE
+   BLACK & GOLD PREMIUM DESIGN
+======================================== */
+
+/* 01 — VARIABLES */
+
+:root {
+    --bg-primary: #0b0b0d;
+    --bg-secondary: #141416;
+    --gold: #d4af37;
+    --gold-light: #f1d592;
+    --white: #f5f5f5;
+    --text-muted: #b5b5b5;
+    --border-color: rgba(212, 175, 55, 0.18);
+    --transition: 0.3s ease;
+}
+
+/* 02 — RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--bg-primary);
+}
+
+/* 03 — HEADER & NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(11, 11, 13, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Nom professionnel */
+
+nav > a {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Menu */
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+}
+
+nav ul a {
+    position: relative;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+nav ul a:hover {
+    color: var(--gold);
+}
+
+nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+nav ul a:hover::after {
+    width: 100%;
+}
+
+/* 04 — HERO SECTION */
+
+#accueil {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 100px 10%;
+    background:
+        radial-gradient(
+            ellipse at 85% 40%,
+            rgba(212, 175, 55, 0.09),
+            transparent 55%
+        ),
+        var(--bg-primary);
+}
+
+/* Message de bienvenue */
+
+#accueil > p:first-child {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+/* Titre principal */
+
+#accueil h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 88px);
+    font-weight: normal;
+    line-height: 1.2;
+    max-width: 1000px;
+    margin-bottom: 20px;
+}
+
+/* Sous-titre */
+
+#accueil h2 {
+    color: var(--gold);
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* Description */
+
+#accueil p {
+    color: var(--text-muted);
+    max-width: 650px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* Boutons */
+
+#accueil a {
+    display: inline-block;
+    padding: 14px 32px;
+    margin-bottom: 15px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+#accueil a:first-of-type {
+    background: var(--gold);
+    color: var(--bg-primary);
+}
+
+#accueil a:first-of-type:hover {
+    background: var(--gold-light);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+    transform: translateY(-3px);
+}
+
+#accueil a:last-of-type {
+    color: var(--gold);
+}
+
+#accueil a:last-of-type:hover {
+    background: var(--gold);
+    color: var(--bg-primary);
+    transform: translateY(-3px);
+}
+
+/* 05 — GENERAL SECTIONS */
+
+main > section:not(#accueil) {
+    padding: 100px 10%;
+    border-top: 1px solid var(--border-color);
+}
+
+main > section:nth-child(even) {
+    background: var(--bg-secondary);
+}
+
+main > section:not(#accueil) h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 42px);
+    color: var(--gold);
+    margin-bottom: 35px;
+}
+
+main > section:not(#accueil) h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 15px;
+}
+
+main > section:not(#accueil) p {
+    color: var(--text-muted);
+    max-width: 800px;
+    font-size: 17px;
+}
+
+/* 06 — COMPETENCES */
+
+#competences ul {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 20px;
+}
+
+#competences li {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 35px 20px;
+    border-radius: 8px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+#competences li:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.08);
+}
+
+/* 07 — PROJECTS */
+
+#projets article {
+    max-width: 700px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 35px;
+    transition: var(--transition);
+}
+
+#projets article:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+#projets article h3 {
+    color: var(--gold-light);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* 08 — CONTACT */
+
+#contact {
+    text-align: center;
+}
+
+#contact h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#contact p {
+    margin: auto;
+}
+
+/* 09 — FOOTER */
+
+footer {
+    padding: 30px 20px;
+    text-align: center;
+    background: #070708;
+    border-top: 1px solid var(--border-color);
+}
+
+footer p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* 10 — RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    html {
+        scroll-padding-top: 170px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px 22px;
+    }
+
+    #accueil {
+        min-height: 80vh;
+        padding: 80px 6%;
+    }
+
+    main > section:not(#accueil) {
+        padding: 75px 6%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    nav > a {
+        font-size: 18px;
+    }
+
+    nav ul a {
+        font-size: 12px;
+    }
+
+    #accueil h1 {
+        font-size: 42px;
+    }
+
+    #accueil > p:first-child {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    #accueil a {
+        width: 100%;
+        text-align: center;
+    }
+
+    #competences ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Accessibilite */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* 11 — BRAND IDENTITY */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.brand:hover .brand-logo {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text span {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.brand-text small {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+}
+
+/* 12 — PREMIUM HERO SECTION */
+
+#accueil {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 70px;
+    min-height: 88vh;
+    padding: 90px 10%;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+#accueil .hero-label {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-label::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+#accueil h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 6vw, 95px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+#accueil h1 span {
+    color: var(--gold);
+}
+
+#accueil h2 {
+    font-size: clamp(18px, 2vw, 25px);
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+#accueil .hero-description {
+    color: var(--text-muted);
+    max-width: 550px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* PORTRAIT */
+
+.hero-visual {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    min-width: 0;
+}
+
+.portrait-frame {
+    position: relative;
+    isolation: isolate;
+    padding: 12px;
+    border: 1px solid var(--gold);
+}
+
+.portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: -12px 12px 12px -12px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    z-index: -1;
+}
+
+.hero-portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    background: var(--bg-secondary);
+}
+
+.portrait-caption {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.portrait-caption span {
+    display: block;
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.portrait-caption small {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* 13 — HERO RESPONSIVE */
+
+@media (max-width: 1300px) {
+
+    #accueil {
+        gap: 40px;
+        padding: 80px 6%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    #accueil {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+        padding: 70px 6%;
+    }
+
+    #accueil .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #accueil .hero-label {
+        letter-spacing: 2px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        max-width: 320px;
+    }
+
+    .brand-text span {
+        font-size: 17px;
+    }
+
+    .brand-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #accueil h1 {
+        font-size: 48px;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .portrait-caption span {
+        font-size: 18px;
+    }
+
+}
+/* 14 — TYPING ANIMATION */
+
+.typing-container {
+    min-height: 40px;
+}
+
+#typing-text {
+    color: var(--gold-light);
+}
+
+.typing-cursor {
+    color: var(--gold);
+    margin-left: 4px;
+    animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+}
+/* 15 — SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* 16 — MOBILE NAVIGATION */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 27px;
+    height: 2px;
+    background: var(--gold);
+    margin: 6px 0;
+    transition: var(--transition);
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (max-width: 1300px) {
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    nav {
+        flex-direction: row;
+        position: relative;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    #nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--bg-primary);
+        padding: 25px 6%;
+        gap: 0;
+        border-bottom: 1px solid var(--gold);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    #nav-menu.active {
+        display: flex;
+    }
+
+    #nav-menu a {
+        display: block;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 15px;
+    }
+
+}
+
+/* 17 — BACK TO TOP */
+
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    left: auto;
+    width: 50px;
+    height: 50px;
+    background: #d4af37;
+    color: #0b0b0d;
+    border: none;
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+    transition: 0.3s ease;
+}
+
+#back-to-top:hover {
+    background: #f1d592;
+    transform: translateY(-4px);
+}
+
+#back-to-top[hidden] {
+    display: none;
+}
+/* 18 — ACTIVE NAVIGATION */
+
+#nav-menu a.active {
+    color: var(--gold);
+}
+
+#nav-menu a.active::after {
+    width: 100%;
+}
+/* 19 — SCROLL PROGRESS */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #99711e,
+        #d4af37,
+        #f1d592
+    );
+    z-index: 9999;
+    box-shadow: 0 0 12px #d4af37;
+}
+
+#scroll-percentage {
+    position: fixed;
+    bottom: 95px;
+    right: 30px;
+    padding: 8px 12px;
+    background: #0b0b0d;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 1500;
+    pointer-events: none;
+}
+
+/* 20 — PROFESSIONAL CONTENT */
+#accueil .professional-title { color: var(--gold); font-weight: bold; font-size: clamp(16px, 2vw, 22px); margin-bottom: 12px; }
+.profile-copy { display: grid; gap: 18px; }
+.professional-grid, .language-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; }
+.professional-card, .timeline article, .language-grid > div { padding: 26px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; }
+.professional-card { transition: var(--transition); }
+.professional-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.eyebrow { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.professional-card h3, .timeline h3 { color: var(--gold-light); font-size: 20px; line-height: 1.4; margin-bottom: 12px; }
+.timeline { display: grid; gap: 24px; border-left: 1px solid var(--gold); padding-left: 24px; }
+.timeline article { position: relative; }
+.timeline article::before { content: ''; position: absolute; left: -30px; top: 30px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.timeline p + p { margin-top: 8px; }
+.language-grid dt { font-weight: bold; }
+.language-grid dd { color: var(--gold-light); margin-top: 6px; }
+.contact-button { display: inline-block; padding: 13px 26px; background: var(--gold); color: var(--bg-primary); border-radius: 4px; font-weight: bold; margin: 25px 0 12px; }
+.contact-button:hover { background: var(--gold-light); }
+#contact .contact-address { overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+@media (max-width: 480px) { .professional-card, .timeline article, .language-grid > div { padding: 20px; } .brand-text small { letter-spacing: 1px; } nav { gap: 8px; padding-inline: 4%; } .brand { gap: 8px; } .brand-text span { font-size: 14px; letter-spacing: 1px; } #accueil h1 { font-size: clamp(34px, 10vw, 48px); } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .typing-cursor { animation: none; } }
+
+/* Diplomes et CV */
+#diplomes .contact-button { display:inline-block; margin-top:20px; white-space:normal; }
+#diplomes article { min-width:0; }
+
+/* 21 — LANGUAGE SELECTOR */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.language-picker { flex-shrink:0; }
+#site-language { color:var(--gold-light); background:var(--bg-secondary); border:1px solid var(--gold); border-radius:5px; padding:8px; max-width:145px; font:inherit; font-size:13px; cursor:pointer; }
+#site-language:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }
+nav { gap:16px; padding-inline:4%; }
+nav ul { gap:18px; }
+.brand { flex-shrink:0; }
+@media (max-width:1300px) { .language-picker { order:1; margin-left:auto; } .menu-toggle { order:2; } #nav-menu { order:3; } }
+@media (max-width:480px) { nav { gap:6px; } .brand { flex-shrink:1; min-width:0; } .brand-logo { width:36px; height:36px; } .brand-text span { font-size:12px; letter-spacing:0; } .brand-text small { font-size:8px; letter-spacing:0; } #site-language { width:60px; padding:6px 2px; } .menu-toggle { padding:4px; } }
