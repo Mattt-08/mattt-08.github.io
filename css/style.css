@@ -1180,3 +1180,14 @@ h3, h4 {
         animation: none;
     }
 }
+.assistant-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.assistant-avatar {
+    border: 1px solid #d4af37;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+}
