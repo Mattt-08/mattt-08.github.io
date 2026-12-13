@@ -1036,3 +1036,147 @@ h3, h4 {
     }
 
 }
+
+/* ========================================
+   V6 — MJ ASSISTANT
+======================================== */
+
+.mj-assistant {
+    max-width: 620px;
+    margin: 45px auto 0;
+    padding: 28px;
+    background: #141416;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 16px;
+    text-align: left;
+}
+
+/* Assistant identity */
+
+.assistant-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.assistant-avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #201c13;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    font-size: 32px;
+    overflow: hidden;
+}
+
+.assistant-info h3 {
+    color: #f5f5f5;
+    font-size: 21px;
+    margin: 0;
+}
+
+.assistant-info span {
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+/* Welcome message */
+
+.assistant-message {
+    background: #222225;
+    padding: 18px;
+    border-radius: 10px;
+    color: #e5e5e5;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Typing animation */
+
+.assistant-typing {
+    display: flex;
+    gap: 5px;
+    margin: 15px 0 22px;
+}
+
+.assistant-typing span {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: assistantTyping 1.4s infinite;
+}
+
+.assistant-typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.assistant-typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes assistantTyping {
+    0%, 60%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+}
+
+/* Assistant buttons */
+
+.assistant-actions {
+    display: grid;
+    gap: 12px;
+}
+
+.assistant-actions a,
+.assistant-actions button {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-family: var(--font-body, sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+#contact .assistant-telegram {
+    background: rgba(34, 158, 217, 0.08);
+    border: 1px solid #229ed9;
+    color: #56b9e9;
+}
+
+#contact .assistant-telegram:hover {
+    background: #229ed9;
+    color: #ffffff;
+}
+
+.assistant-whatsapp {
+    background: transparent;
+    border: 1px solid #353535;
+    color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .mj-assistant {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .assistant-typing span {
+        animation: none;
+    }
+}
