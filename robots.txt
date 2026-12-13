@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matt-08.github.io/sitemap.xml
+Sitemap: https://mattt-08.github.io/sitemap.xml
